@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Investasi AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 { text-align: center; }
+    #btc-price {
+      font-size: 28px;
+      color: green;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .ai-info {
+      margin-top: 20px;
+      background: #eef;
+      padding: 15px;
+      border-left: 5px solid #66f;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Dashboard Investasi + AI</h1>
+    <p style="text-align: center;">Harga Bitcoin Sekarang:</p>
+    <div id="btc-price">Loading...</div>
+    <button onclick="refreshPrice()">🔁 Refresh Harga</button>
+
+    <div class="ai-info">
+      <h3>Apa itu AI dalam Investasi?</h3>
+      <p>AI dapat mempelajari data harga crypto, membaca tren, dan memberi sinyal beli/jual secara otomatis.</p>
+      <p><strong>Simulasi Sederhana:</strong> Jika harga naik > 3% dalam sehari → AI memberi sinyal "Beli".</p>
+      <p><em>Contoh:</em> Hari ini harga naik 5% → AI: “Sinyal beli!”</p>
+    </div>
+  </div>
+
+  <script>
+    async function refreshPrice() {
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd');
+      const data = await res.json();
+      const price = data.bitcoin.usd;
+      document.getElementById("btc-price").innerText = "$" + price.toLocaleString();
+    }
+
+    refreshPrice(); // Load harga saat awal
+  </script>
+</body>
+</html>
